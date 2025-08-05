@@ -20,7 +20,7 @@ pipeline {
 
         stage('Deploy to Tomcat') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'tomcat-creds', usernameVariable: 'TOMCAT_USER', passwordVariable: 'TOMCAT_PASS')]) {
+                withCredentials([usernamePassword(credentialsId: 'tomcat-creds', usernameVariable: 'tomcat', passwordVariable: 'admin123')]) {
                     sh '''
                         curl -v -u $TOMCAT_USER:$TOMCAT_PASS -T target/*.war "http://65.0.5.80/manager/text/deploy?path=/MyJavaApp&update=true"
                     '''
